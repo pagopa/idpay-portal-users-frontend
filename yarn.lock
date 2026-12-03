@@ -2727,7 +2727,18 @@
   resolved "https://registry.yarnpkg.com/@opentelemetry/semantic-conventions/-/semantic-conventions-1.37.0.tgz#aa2b4fa0b910b66a050c5ddfcac1d262e91a321a"
   integrity sha512-JD6DerIKdJGmRp4jQyX5FlrQjA4tjOw1cvfsPAZXfOOEErMUHjPcPSICS+6WnM0nB0efSFARh0KAZss+bvExOA==
 
-"@pagopa/mui-italia@^1.7.2", "@pagopa/mui-italia@^1.8.0":
+"@pagopa/mui-italia@2.8.2":
+  version "2.8.2"
+  resolved "https://registry.yarnpkg.com/@pagopa/mui-italia/-/mui-italia-2.8.2.tgz#972912a4ca005d50ed483dfb9956d0133a172b4e"
+  integrity sha512-6Dt4WQKNlnc3khGYLapTrSAacICwxqo72oVRI7vplE4cobtf/xK2H1j6OfIgdN6ekekjILAD8oPM3c1qYJOGQg==
+  dependencies:
+    "@fontsource/dm-mono" "^4.5.10"
+    "@fontsource/titillium-web" "^4.5.9"
+    clsx "^1.2.1"
+    fp-ts "^2.12.3"
+    io-ts "^2.2.18"
+
+"@pagopa/mui-italia@^1.7.2":
   version "1.8.0"
   resolved "https://registry.yarnpkg.com/@pagopa/mui-italia/-/mui-italia-1.8.0.tgz#801067a2ecb4fda16a0a7e21bd1e748deb30f840"
   integrity sha512-CFK5mAn81jvMENi2yvfny//TEe91qbizfnYmZCYNRrOI4EGXCDGpMtQodVoEtyjSWQGkljkp0X5YchMP2bSJLA==
