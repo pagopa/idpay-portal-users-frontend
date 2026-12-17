@@ -147,11 +147,14 @@ const it = {
     },
 
     "selfDeclaration": {
-      "title": "Pagamento del canone TV",
+      "title": "Autodichiarazione",
       "description":
-        "Per accedere all’iniziativa, comunichiamo direttamente con l’Agenzia delle Entrate per verificare questa informazione. In questo modo non devi produrre nessuna autocertificazione.",
+        "L’autodichiarazione è resa ai sensi dell’art. 47 del D.P.R. 28 dicembre 2000, n. 445",
+      "switchLabel":
+        "Dichiaro di essere in regola con il pagamento del canone di abbonamento alla televisione per uso privato",
     },
 
+    "selfDeclarationError": "Seleziona per continuare",
     "submit": "Continua"
   },
 

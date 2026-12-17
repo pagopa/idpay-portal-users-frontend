@@ -8,13 +8,24 @@ type PayloadData = {
   userMailConfirmation: string;
 };
 
-const bonusDecoderPayload = (data: PayloadData) => ({
+const defaultPayload = (data: PayloadData) => ({
   initiativeId: data.initiativeId,
   confirmedTos: data.confirmedTos,
   pdndAccept: data.pdndAccept,
   selfDeclarationList: [],
   userMail: data.userMail,
   userMailConfirmation: data.userMailConfirmation
+});
+
+const bonusDecoderPayload = (data: PayloadData) => ({
+  ...defaultPayload(data),
+  selfDeclarationList: [
+    {
+      _type: 'boolean' as const,
+      code: '1',
+      accepted: data.selfDeclarationAccepted,
+    },
+  ],
 });
 
 const bonusElettrodomesticiPayload = (data: PayloadData) => ({
@@ -48,7 +59,7 @@ export const buildInitiativePayload = (
 ) => {
   const payloadBuilder = payloadByInitiative[
     initiative.toLocaleLowerCase() as keyof typeof payloadByInitiative
-  ] ?? bonusDecoderPayload; // default payload
+  ] ?? defaultPayload;
 
   return payloadBuilder(data);
 };
