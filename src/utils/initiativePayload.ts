@@ -1,3 +1,10 @@
+import {
+  SelfConsentBoolDtoTypeEnum,
+  SelfConsentMultiTypeDtoCodeEnum,
+  SelfConsentMultiTypeDtoTypeEnum,
+  type OnboardingDTO,
+} from '../api/generated/onboarding-web/api';
+
 type PayloadData = {
   initiativeId: string;
   confirmedTos: boolean;
@@ -8,7 +15,7 @@ type PayloadData = {
   userMailConfirmation: string;
 };
 
-const bonusDecoderPayload = (data: PayloadData) => ({
+const defaultPayload = (data: PayloadData) => ({
   initiativeId: data.initiativeId,
   confirmedTos: data.confirmedTos,
   pdndAccept: data.pdndAccept,
@@ -17,18 +24,29 @@ const bonusDecoderPayload = (data: PayloadData) => ({
   userMailConfirmation: data.userMailConfirmation
 });
 
+const bonusDecoderPayload = (data: PayloadData) => ({
+  ...defaultPayload(data),
+  selfDeclarationList: [
+    {
+      _type: SelfConsentBoolDtoTypeEnum.Boolean,
+      code: '1',
+      accepted: data.selfDeclarationAccepted,
+    },
+  ],
+});
+
 const bonusElettrodomesticiPayload = (data: PayloadData) => ({
   initiativeId: data.initiativeId,
   confirmedTos: data.confirmedTos,
   pdndAccept: data.pdndAccept,
   selfDeclarationList: [
     {
-      _type: 'multi_consent' as const,
-      code: 'isee',
+      _type: SelfConsentMultiTypeDtoTypeEnum.MultiConsent,
+      code: SelfConsentMultiTypeDtoCodeEnum.Isee,
       value: data.iseeValue === '3' ? '2' : data.iseeValue,
     },
     {
-      _type: 'boolean' as const,
+      _type: SelfConsentBoolDtoTypeEnum.Boolean,
       code: '1',
       accepted: data.selfDeclarationAccepted,
     },
@@ -45,10 +63,10 @@ const payloadByInitiative = {
 export const buildInitiativePayload = (
   initiative: string,
   data: PayloadData
-) => {
+): OnboardingDTO => {
   const payloadBuilder = payloadByInitiative[
     initiative.toLocaleLowerCase() as keyof typeof payloadByInitiative
-  ] ?? bonusDecoderPayload; // default payload
+  ] ?? defaultPayload;
 
   return payloadBuilder(data);
 };
