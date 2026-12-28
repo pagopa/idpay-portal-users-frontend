@@ -6106,7 +6106,7 @@ domhandler@^4.0.0, domhandler@^4.2.0, domhandler@^4.3.1:
     domelementtype "^2.2.0"
 
 dompurify@*, dompurify@^3.3.0:
-  version "3.4.0"
+  version "3.4.11"
 
 dompurify@^3.4.11:
   version "3.4.15"
