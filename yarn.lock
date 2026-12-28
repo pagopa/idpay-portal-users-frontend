@@ -4648,7 +4648,7 @@ axe-core@^4.10.0:
   integrity sha512-ilYanEU8vxxBexpJd8cWM4ElSQq4QctCLKih0TSfjIfCQTeyH/6zVrmIJfLPrKTKJRbiG+cfnZbQIjAlJmF1jQ==
 
 axios@^1.6.0:
-  version "1.15.2"
+  version "1.16.0"
   dependencies:
     follow-redirects "^1.15.6"
     form-data "^4.0.4"
