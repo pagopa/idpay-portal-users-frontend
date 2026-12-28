@@ -16,7 +16,6 @@ import { useTOSCheckboxStore } from '../../hooks/useTOSCheckboxStore';
 import { getInitiative, getInitiativeId } from '../../utils/env';
 import { normalizeEmail } from '../../utils/validateEmail';
 import { buildInitiativePayload } from '../../utils/initiativePayload';
-import { OnboardingDTO } from '../../api/generated/onboarding-web/api';
 
 export default function VerifyRequirementForm() {
     const { t, i18n } = useTranslation();
@@ -67,7 +66,7 @@ export default function VerifyRequirementForm() {
         });
 
         try {
-            await OnboardingWebApi.save(payload as OnboardingDTO)
+            await OnboardingWebApi.save(payload)
             navigate(ROUTES.FEEDBACK, { state: { status: 'REQUEST_SUBMITTED' } });
         } catch (error: any) {
             const status = error?.status || error?.response?.status;

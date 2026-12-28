@@ -108,18 +108,21 @@ describe('VerifyRequirementForm', () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  test('sends an empty selfDeclarationList for bonus decoder', async () => {
+  test('sends the RAI boolean self declaration for bonus decoder', async () => {
     mockInitiative = 'bonusdecoder';
-    mockTranslationExists.mockReturnValue(false);
+    mockTranslationExists.mockImplementation((key: string) => key !== 'verifyRequirements.isee');
     mockSave.mockResolvedValueOnce({ status: 202 });
 
     render(<VerifyRequirementForm />);
 
     expect(screen.queryByTestId('isee-form')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('self-declaration'));
     fireEvent.click(screen.getByRole('button', { name: 'verifyRequirements.submit' }));
 
     await waitFor(() => expect(mockSave).toHaveBeenCalledWith(
-      expect.objectContaining({selfDeclarationList: []})
+      expect.objectContaining({
+        selfDeclarationList: [{ _type: 'boolean', code: '1', accepted: true }],
+      })
     ));
   });
 

@@ -11,7 +11,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { formatCurrency, formatDateTime } from '../../utils/formatUtils';
 import { useTranslation } from 'react-i18next';
-import { CopyToClipboardButton, theme } from '@pagopa/mui-italia';
+import { CopyToClipboardButton, theme, themeNext } from '@pagopa/mui-italia';
+import { ThemeProvider } from '@mui/material/styles';
 import { TransactionOperationDTO } from '../../api/generated/onboarding-web/api';
 
 export type CustomDrawerProps = {
@@ -166,10 +167,13 @@ export const CustomDrawer: React.FC<CustomDrawerProps> = ({
             {operation.eventId || '-'}
           </Typography>
           {operation.eventId && (
-            <CopyToClipboardButton
-              onFocusVisible={handleCopyTransactionId}
-              value={operation.eventId}
-            />
+            // The 2.8.2 copy button requires Next theme colors.
+            <ThemeProvider theme={themeNext}>
+              <CopyToClipboardButton
+                onFocusVisible={handleCopyTransactionId}
+                value={operation.eventId}
+              />
+            </ThemeProvider>
           )}
         </Box>
       </Box>
